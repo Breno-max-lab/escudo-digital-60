@@ -119,7 +119,7 @@ async def analisar_mensagem(req: AnalyzeRequest):
         except Exception as e:
             raise HTTPException(status_code=400, detail=f"Erro ao processar imagem enviada: {str(e)}")
 
-    candidate_models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+    candidate_models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
     last_error = None
 
     for model_name in candidate_models:
