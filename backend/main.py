@@ -25,7 +25,7 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 app = FastAPI(
     title="Escudo Digital 60+ API",
     description="Backend multimodal com proteção LGPD e voz neural instantânea para inclusão digital de idosos.",
-    version="2.4.0"
+    version="2.5.0"
 )
 
 app.add_middleware(
@@ -119,7 +119,6 @@ async def analisar_mensagem(req: AnalyzeRequest):
         except Exception as e:
             raise HTTPException(status_code=400, detail=f"Erro ao processar imagem enviada: {str(e)}")
 
-    # Apenas modelos ativos da série 2.5
     candidate_models = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]
     last_error = None
 
