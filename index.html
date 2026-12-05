@@ -1276,7 +1276,11 @@
           signal: AbortSignal.timeout(45000)
         });
 
-        if (!response.ok) throw new Error("Falha na API");
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.detail || `Erro ${response.status} no servidor`);
+        }
+
         const data = await response.json();
 
         preloadSpeech(data.texto_para_audio);
@@ -1309,7 +1313,8 @@
         resultDiv.innerHTML = `
           <div class="alert-box alert-warning">
             <h3>⚠️ Sem conexão com a Inteligência Artificial</h3>
-            <p style="color: var(--text-main); margin-bottom: 0;">Não foi possível conectar ao servidor agora. Na dúvida, <strong>nunca clique em links</strong> e ligue diretamente para seu banco ou familiar.</p>
+            <p style="color: var(--text-main); margin-bottom: 6px;">Não foi possível conectar ao servidor agora. Na dúvida, <strong>nunca clique em links</strong> e ligue diretamente para seu banco ou familiar.</p>
+            <p style="color: var(--text-muted); font-size: 0.8em; margin-bottom: 0;">Detalhe técnico: ${error.message}</p>
           </div>
         `;
       }
